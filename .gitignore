@@ -1,0 +1,7 @@
+dist/
+*.mp4
+*.mkv
+*.webm
+*.part
+*.log
+settings.ini
