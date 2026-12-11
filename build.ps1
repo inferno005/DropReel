@@ -1,5 +1,6 @@
 # Builds dist\DropReel.exe with the C# compiler that ships with Windows (.NET Framework 4.8).
 # No Visual Studio or .NET SDK needed.  Usage:  powershell -ExecutionPolicy Bypass -File build.ps1
+param([string]$Out)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $fw = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
@@ -18,11 +19,11 @@ $refs = @(
 ) | ForEach-Object { "/r:$_" }
 
 $cscArgs = @('/nologo', '/target:winexe', '/optimize+', '/platform:anycpu',
-    "/out:$dist\DropReel.exe",
+    "/out:$(if ($Out) { $Out } else { "$dist\DropReel.exe" })",
     "/win32icon:$src\app.ico",
     "/win32manifest:$src\app.manifest",
     "/resource:$src\MainWindow.xaml,DropReel.MainWindow.xaml") + $refs + @("$src\Program.cs")
 
 & $csc @cscArgs
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
-Get-Item "$dist\DropReel.exe" | Select-Object FullName, @{ n = 'KB'; e = { [math]::Round($_.Length / 1KB) } }
+Get-Item $(if ($Out) { $Out } else { "$dist\DropReel.exe" }) | Select-Object FullName, @{ n = 'KB'; e = { [math]::Round($_.Length / 1KB) } }

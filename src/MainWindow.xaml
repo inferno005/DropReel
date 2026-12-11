@@ -7,8 +7,48 @@
         UseLayoutRounding="True" SnapsToDevicePixels="True">
   <Window.Resources>
     <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <!-- Theme tokens (light defaults). Program.cs swaps these at runtime for dark mode. -->
+    <SolidColorBrush x:Key="Frame" Color="#17181C"/>
+    <SolidColorBrush x:Key="Panel" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="Ink" Color="#17181C"/>
+    <SolidColorBrush x:Key="Sub" Color="#5F6168"/>
     <SolidColorBrush x:Key="Muted" Color="#8B8E97"/>
+    <SolidColorBrush x:Key="Faint" Color="#9A9DA5"/>
+    <SolidColorBrush x:Key="Soft" Color="#F3F5F8"/>
+    <SolidColorBrush x:Key="SoftHover" Color="#E6E9EE"/>
+    <SolidColorBrush x:Key="Line" Color="#F0F1F4"/>
+    <SolidColorBrush x:Key="Track" Color="#EEF0F3"/>
+    <SolidColorBrush x:Key="PillBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="PillBorder" Color="#E3E6EB"/>
+    <SolidColorBrush x:Key="PillHover" Color="#F5F7FA"/>
+    <SolidColorBrush x:Key="DropBg" Color="#E4EEFB"/>
+    <SolidColorBrush x:Key="DropHot" Color="#D2E3FA"/>
+    <SolidColorBrush x:Key="DropSub" Color="#5E6B7E"/>
+    <SolidColorBrush x:Key="DropDash" Color="#5B8EDB"/>
+    <SolidColorBrush x:Key="InputBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Placeholder" Color="#A9ADB6"/>
+    <SolidColorBrush x:Key="Accent" Color="#17181C"/>
+    <SolidColorBrush x:Key="AccentFg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#2F3138"/>
+    <SolidColorBrush x:Key="RowIcon" Color="#17181C"/>
+    <SolidColorBrush x:Key="CardPurple" Color="#EAE3F7"/>
+    <SolidColorBrush x:Key="CardGreen" Color="#DCEFE0"/>
+    <SolidColorBrush x:Key="CardCream" Color="#F7EED3"/>
+    <SolidColorBrush x:Key="CardPink" Color="#F8E1E7"/>
+    <SolidColorBrush x:Key="CardTile" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="CardHoverBorder" Color="#3317181C"/>
+    <SolidColorBrush x:Key="AccPurple" Color="#7F62C9"/>
+    <SolidColorBrush x:Key="AccGreen" Color="#2F8F52"/>
+    <SolidColorBrush x:Key="AccGold" Color="#B58A12"/>
+    <SolidColorBrush x:Key="AccPink" Color="#C24D6B"/>
+    <SolidColorBrush x:Key="Promo" Color="#17181C"/>
+    <SolidColorBrush x:Key="PromoBack" Color="#ECEEF2"/>
+    <SolidColorBrush x:Key="PromoBorder" Color="#0017181C"/>
+    <SolidColorBrush x:Key="Thumb" Color="#D9DCE2"/>
+    <SolidColorBrush x:Key="EmptyTitle" Color="#4A4D55"/>
+    <SolidColorBrush x:Key="EmptyGlyph" Color="#A3A6AE"/>
+    <SolidColorBrush x:Key="WinHover" Color="#F1F2F5"/>
 
     <!-- Sidebar icon button -->
     <Style x:Key="SideBtn" TargetType="Button">
@@ -36,11 +76,11 @@
       </Setter>
     </Style>
 
-    <!-- Round grey icon button (header) -->
+    <!-- Round icon button (header) -->
     <Style x:Key="IconBtn" TargetType="Button">
       <Setter Property="Width" Value="42"/>
       <Setter Property="Height" Value="42"/>
-      <Setter Property="Foreground" Value="#17181C"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="FontFamily" Value="{StaticResource Icons}"/>
       <Setter Property="FontSize" Value="15"/>
@@ -48,12 +88,12 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="bd" Background="#F3F5F8" CornerRadius="21">
+            <Border x:Name="bd" Background="{DynamicResource Soft}" CornerRadius="21">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#E6E9EE"/>
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource SoftHover}"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -65,7 +105,7 @@
     <Style x:Key="WinBtn" TargetType="Button">
       <Setter Property="Width" Value="34"/>
       <Setter Property="Height" Value="34"/>
-      <Setter Property="Foreground" Value="#8B8E97"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
       <Setter Property="FontFamily" Value="{StaticResource Icons}"/>
       <Setter Property="FontSize" Value="10"/>
       <Setter Property="Focusable" Value="False"/>
@@ -77,8 +117,8 @@
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#F1F2F5"/>
-                <Setter Property="Foreground" Value="#17181C"/>
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource WinHover}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -103,9 +143,9 @@
       </Setter>
     </Style>
 
-    <!-- Outline pill (like "24h" / "Top gainers") -->
+    <!-- Outline pill -->
     <Style x:Key="Pill" TargetType="Button">
-      <Setter Property="Foreground" Value="#17181C"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
       <Setter Property="FontSize" Value="13"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Cursor" Value="Hand"/>
@@ -113,12 +153,12 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="bd" Background="White" BorderBrush="#E3E6EB" BorderThickness="1" CornerRadius="18" Padding="14,8">
+            <Border x:Name="bd" Background="{DynamicResource PillBg}" BorderBrush="{DynamicResource PillBorder}" BorderThickness="1" CornerRadius="18" Padding="14,8">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#F5F7FA"/>
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource PillHover}"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -126,9 +166,9 @@
       </Setter>
     </Style>
 
-    <!-- Solid dark button -->
+    <!-- Solid accent button -->
     <Style x:Key="DarkPill" TargetType="Button">
-      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentFg}"/>
       <Setter Property="FontSize" Value="14"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Cursor" Value="Hand"/>
@@ -136,12 +176,12 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="bd" Background="#17181C" CornerRadius="11" Padding="18,0">
+            <Border x:Name="bd" Background="{DynamicResource Accent}" CornerRadius="11" Padding="18,0">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#2F3138"/>
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource AccentHover}"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -149,7 +189,7 @@
       </Setter>
     </Style>
 
-    <!-- Light blue pill (like "Earn Now") -->
+    <!-- Light blue pill -->
     <Style x:Key="BluePill" TargetType="Button">
       <Setter Property="Foreground" Value="#17181C"/>
       <Setter Property="FontSize" Value="14"/>
@@ -175,7 +215,7 @@
       </Setter>
     </Style>
 
-    <!-- Ghost button on dark card -->
+    <!-- Ghost button on the promo card -->
     <Style x:Key="GhostDark" TargetType="Button">
       <Setter Property="Foreground" Value="White"/>
       <Setter Property="FontSize" Value="14"/>
@@ -198,11 +238,11 @@
       </Setter>
     </Style>
 
-    <!-- Small action button in queue rows (like the star) -->
+    <!-- Small action button in queue rows -->
     <Style x:Key="RowBtn" TargetType="Button">
       <Setter Property="Width" Value="34"/>
       <Setter Property="Height" Value="34"/>
-      <Setter Property="Foreground" Value="#9A9DA5"/>
+      <Setter Property="Foreground" Value="{DynamicResource Faint}"/>
       <Setter Property="FontFamily" Value="{StaticResource Icons}"/>
       <Setter Property="FontSize" Value="13"/>
       <Setter Property="Cursor" Value="Hand"/>
@@ -215,8 +255,8 @@
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#F1F2F5"/>
-                <Setter Property="Foreground" Value="#17181C"/>
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource Soft}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -237,23 +277,23 @@
               <Grid>
                 <ContentPresenter/>
                 <TextBlock x:Name="dots" Text="&#xE712;" FontFamily="{StaticResource Icons}" FontSize="12"
-                           Foreground="#9A9CA3" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,2,0"
+                           Foreground="{DynamicResource Faint}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,2,0"
                            RenderTransformOrigin="0.5,0.5">
                   <TextBlock.RenderTransform><RotateTransform Angle="90"/></TextBlock.RenderTransform>
                 </TextBlock>
-                <Border x:Name="chk" Width="22" Height="22" CornerRadius="11" Background="#17181C"
+                <Border x:Name="chk" Width="22" Height="22" CornerRadius="11" Background="{DynamicResource Accent}"
                         HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed">
-                  <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="10" Foreground="White"
+                  <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="10" Foreground="{DynamicResource AccentFg}"
                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
               </Grid>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="BorderBrush" Value="#3317181C"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource CardHoverBorder}"/>
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="bd" Property="BorderBrush" Value="#17181C"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource Ink}"/>
                 <Setter TargetName="chk" Property="Visibility" Value="Visible"/>
                 <Setter TargetName="dots" Property="Visibility" Value="Collapsed"/>
               </Trigger>
@@ -271,7 +311,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="ProgressBar">
             <Grid>
-              <Border x:Name="PART_Track" CornerRadius="3" Background="#EEF0F3"/>
+              <Border x:Name="PART_Track" CornerRadius="3" Background="{DynamicResource Track}"/>
               <Border x:Name="PART_Indicator" CornerRadius="3" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
             </Grid>
           </ControlTemplate>
@@ -281,7 +321,7 @@
 
     <!-- Queue row -->
     <DataTemplate x:Key="RowTemplate">
-      <Border BorderBrush="#F0F1F4" BorderThickness="0,0,0,1" Padding="0,9" Background="Transparent">
+      <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,9" Background="Transparent">
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -296,27 +336,27 @@
               <ColumnDefinition Width="Auto"/>
               <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Border Width="40" Height="40" CornerRadius="11" Background="#17181C">
+            <Border Width="40" Height="40" CornerRadius="11" Background="{DynamicResource RowIcon}">
               <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Icons}" Foreground="White" FontSize="15"
                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-              <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="#17181C"
-                         TextTrimming="CharacterEllipsis" ToolTip="{Binding Url}"/>
-              <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="#8B8E97" Margin="0,2,0,0"
+              <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Ink}"
+                         TextTrimming="CharacterEllipsis" ToolTip="{Binding UrlText}"/>
+              <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"
                          TextTrimming="CharacterEllipsis" ToolTip="{Binding Subtitle}"/>
             </StackPanel>
           </Grid>
-          <TextBlock Grid.Column="1" Text="{Binding Size}" FontSize="13" FontWeight="SemiBold" Foreground="#17181C" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" Text="{Binding Size}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
           <Grid Grid.Column="2" VerticalAlignment="Center" Margin="0,0,14,0">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="42"/>
             </Grid.ColumnDefinitions>
             <ProgressBar Style="{StaticResource Bar}" Value="{Binding Percent, Mode=OneWay}" Foreground="{Binding BarBrush}" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="1" Text="{Binding ProgressText}" FontSize="12" Foreground="#8B8E97" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="{Binding ProgressText}" FontSize="12" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <TextBlock Grid.Column="3" Text="{Binding Speed}" FontSize="13" Foreground="#17181C" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="3" Text="{Binding Speed}" FontSize="13" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
           <TextBlock Grid.Column="4" Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
           <Button Grid.Column="5" Style="{StaticResource RowBtn}" Content="{Binding ActionGlyph}" ToolTip="{Binding ActionTip}"
                   Tag="{Binding}" HorizontalAlignment="Right"/>
@@ -326,7 +366,7 @@
   </Window.Resources>
 
   <Grid x:Name="Outer">
-    <Border x:Name="Root" Margin="16" CornerRadius="30" Background="#17181C">
+    <Border x:Name="Root" Margin="16" CornerRadius="30" Background="{DynamicResource Frame}">
       <Border.Effect>
         <DropShadowEffect BlurRadius="26" ShadowDepth="6" Opacity="0.30" Color="#1B2A4A"/>
       </Border.Effect>
@@ -344,10 +384,8 @@
             <RowDefinition Height="Auto"/>
           </Grid.RowDefinitions>
           <Border Width="54" Height="54" CornerRadius="16" Background="#F7EED3" HorizontalAlignment="Center">
-            <Grid>
-              <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="#17181C"
-                         HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
-            </Grid>
+            <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="#17181C"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
           </Border>
           <StackPanel Grid.Row="1" VerticalAlignment="Center">
             <Grid Margin="0,0,0,16">
@@ -356,6 +394,7 @@
             </Grid>
             <Button x:Name="NavFolder" Style="{StaticResource SideBtn}" Content="&#xE8B7;" ToolTip="Open download folder" Margin="0,0,0,16"/>
             <Button x:Name="NavUpdate" Style="{StaticResource SideBtn}" Content="&#xE895;" ToolTip="Update yt-dlp" Margin="0,0,0,16"/>
+            <Button x:Name="NavTheme" Style="{StaticResource SideBtn}" Content="&#xE708;" ToolTip="Toggle dark mode" Margin="0,0,0,16"/>
             <Button x:Name="NavLog" Style="{StaticResource SideBtn}" Content="&#xE9F9;" ToolTip="Open log of the last download" Margin="0,0,0,16"/>
             <Button x:Name="NavAbout" Style="{StaticResource SideBtn}" Content="&#xE946;" ToolTip="About DropReel (GitHub)"/>
           </StackPanel>
@@ -363,7 +402,7 @@
         </Grid>
 
         <!-- ============ Main panel ============ -->
-        <Border Grid.Column="1" Background="White" CornerRadius="24" Margin="0,14,14,14" Padding="38,24,38,30">
+        <Border Grid.Column="1" Background="{DynamicResource Panel}" CornerRadius="24" Margin="0,14,14,14" Padding="38,24,38,30">
           <Grid>
             <Grid.RowDefinitions>
               <RowDefinition Height="Auto"/>
@@ -373,22 +412,23 @@
 
             <!-- Header -->
             <Grid x:Name="Header" Background="Transparent">
-              <TextBlock Text="Downloads" FontSize="31" FontWeight="Bold" Foreground="{StaticResource Ink}" VerticalAlignment="Center"/>
+              <TextBlock Text="Downloads" FontSize="31" FontWeight="Bold" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="BtnTheme" Style="{StaticResource IconBtn}" Content="&#xE708;" ToolTip="Dark mode" Margin="0,0,10,0"/>
                 <Button x:Name="BtnUpdate" Style="{StaticResource IconBtn}" Content="&#xE895;" ToolTip="Update yt-dlp" Margin="0,0,10,0"/>
                 <Button x:Name="BtnFolder" Style="{StaticResource IconBtn}" Content="&#xE8B7;" ToolTip="Open download folder" Margin="0,0,12,0"/>
-                <Border Background="#F3F5F8" CornerRadius="24" Padding="5,5,18,5">
+                <Border Background="{DynamicResource Soft}" CornerRadius="24" Padding="5,5,18,5">
                   <StackPanel Orientation="Horizontal">
                     <Grid Width="36" Height="36">
                       <Ellipse Fill="#F7EED3"/>
                       <TextBlock x:Name="StatusGlyph" Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="14" Foreground="#17181C"
                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                      <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="#E0A100" Stroke="#F3F5F8" StrokeThickness="2"
+                      <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="#E0A100" Stroke="{DynamicResource Soft}" StrokeThickness="2"
                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-1,-1,0"/>
                     </Grid>
                     <StackPanel Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="120">
-                      <TextBlock x:Name="StatusTitle" Text="Starting" FontSize="13" FontWeight="SemiBold" Foreground="#17181C"/>
-                      <TextBlock x:Name="StatusSub" Text="Checking tools…" FontSize="11" Foreground="#8B8E97"/>
+                      <TextBlock x:Name="StatusTitle" Text="Starting" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Ink}"/>
+                      <TextBlock x:Name="StatusSub" Text="Checking tools…" FontSize="11" Foreground="{DynamicResource Muted}"/>
                     </StackPanel>
                   </StackPanel>
                 </Border>
@@ -412,15 +452,15 @@
                 <RowDefinition Height="190"/>
               </Grid.RowDefinitions>
 
-              <TextBlock Text="Add video" FontSize="19" FontWeight="Bold" Foreground="{StaticResource Ink}" Margin="0,0,0,14"/>
+              <TextBlock Text="Add video" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource Ink}" Margin="0,0,0,14"/>
               <Grid Grid.Column="2">
-                <TextBlock Text="Format" FontSize="19" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
-                <TextBlock Text="&#xE9E9;" FontFamily="{StaticResource Icons}" FontSize="16" Foreground="#17181C"
+                <TextBlock Text="Format" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource Ink}"/>
+                <TextBlock Text="&#xE9E9;" FontFamily="{StaticResource Icons}" FontSize="16" Foreground="{DynamicResource Ink}"
                            HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,10"/>
               </Grid>
 
               <!-- Drop card -->
-              <Border x:Name="DropCard" Grid.Row="1" Background="#E4EEFB" CornerRadius="22" Padding="24,20,22,20">
+              <Border x:Name="DropCard" Grid.Row="1" Background="{DynamicResource DropBg}" CornerRadius="22" Padding="24,20,22,20">
                 <Grid>
                   <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -429,25 +469,26 @@
                     <RowDefinition Height="Auto"/>
                   </Grid.RowDefinitions>
                   <Rectangle x:Name="DropDash" Grid.RowSpan="4" Margin="-12,-10,-10,-10" RadiusX="16" RadiusY="16"
-                             Stroke="#5B8EDB" StrokeThickness="1.6" StrokeDashArray="5 4" Opacity="0" IsHitTestVisible="False"/>
-                  <TextBlock x:Name="DropTitle" Text="Drop a link here" FontSize="27" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
-                  <Border HorizontalAlignment="Right" VerticalAlignment="Top" Background="#17181C" CornerRadius="10" Padding="11,6">
-                    <TextBlock x:Name="FormatChip" Text="1080p · MP4" Foreground="White" FontSize="12" FontWeight="SemiBold"/>
+                             Stroke="{DynamicResource DropDash}" StrokeThickness="1.6" StrokeDashArray="5 4" Opacity="0" IsHitTestVisible="False"/>
+                  <TextBlock Text="Drop a link here" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource Ink}"/>
+                  <Border HorizontalAlignment="Right" VerticalAlignment="Top" Background="{DynamicResource Accent}" CornerRadius="10" Padding="11,6">
+                    <TextBlock x:Name="FormatChip" Text="1080p · MP4" Foreground="{DynamicResource AccentFg}" FontSize="12" FontWeight="SemiBold"/>
                   </Border>
                   <TextBlock Grid.Row="1" Text="Drag it from your browser's address bar, or paste with Ctrl+V"
-                             FontSize="13" Foreground="#5E6B7E" Margin="0,5,0,0" TextWrapping="Wrap"/>
-                  <Border Grid.Row="3" Background="White" CornerRadius="15" Height="54" Padding="16,0,7,0">
+                             FontSize="13" Foreground="{DynamicResource DropSub}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                  <Border Grid.Row="3" Background="{DynamicResource InputBg}" CornerRadius="15" Height="54" Padding="16,0,7,0">
                     <Grid>
                       <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                       </Grid.ColumnDefinitions>
-                      <TextBlock Text="&#xE71B;" FontFamily="{StaticResource Icons}" FontSize="15" Foreground="#8B8E97" VerticalAlignment="Center"/>
-                      <TextBlock x:Name="Placeholder" Grid.Column="1" Text="https://youtu.be/…" Foreground="#A9ADB6" FontSize="14"
+                      <TextBlock Text="&#xE71B;" FontFamily="{StaticResource Icons}" FontSize="15" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                      <TextBlock x:Name="Placeholder" Grid.Column="1" Text="https://youtu.be/…" Foreground="{DynamicResource Placeholder}" FontSize="14"
                                  VerticalAlignment="Center" Margin="13,0,0,0" IsHitTestVisible="False"/>
                       <TextBox x:Name="UrlBox" Grid.Column="1" Margin="10,0,8,0" BorderThickness="0" Background="Transparent"
-                               FontSize="14" Foreground="#17181C" VerticalContentAlignment="Center" CaretBrush="#17181C"/>
+                               FontSize="14" Foreground="{DynamicResource Ink}" VerticalContentAlignment="Center" CaretBrush="{DynamicResource Ink}"
+                               SelectionBrush="#5B8EDB"/>
                       <Button x:Name="BtnDownload" Grid.Column="2" Style="{StaticResource DarkPill}" Height="40">
                         <StackPanel Orientation="Horizontal">
                           <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="13" VerticalAlignment="Center" Margin="0,1,8,0"/>
@@ -461,63 +502,63 @@
 
               <!-- Format cards -->
               <UniformGrid Grid.Row="1" Grid.Column="2" Columns="4" Margin="-6,0">
-                <RadioButton x:Name="Fmt0" Style="{StaticResource FormatCard}" Background="#EAE3F7" Margin="6,0">
+                <RadioButton x:Name="Fmt0" Style="{StaticResource FormatCard}" Background="{DynamicResource CardPurple}" Margin="6,0">
                   <Grid>
                     <Grid.RowDefinitions>
                       <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="1080p" FontSize="21" FontWeight="Bold" Foreground="#17181C"/>
-                    <TextBlock Grid.Row="1" Text="MP4 · H.264" FontSize="12" Foreground="#5F6168" Margin="0,3,0,0"/>
+                    <TextBlock Text="1080p" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource Ink}"/>
+                    <TextBlock Grid.Row="1" Text="MP4 · H.264" FontSize="12" Foreground="{DynamicResource Sub}" Margin="0,3,0,0"/>
                     <Grid Grid.Row="3">
-                      <Border Width="42" Height="42" CornerRadius="12" Background="White" HorizontalAlignment="Left">
-                        <TextBlock Text="&#xE714;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="#17181C" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      <Border Width="42" Height="42" CornerRadius="12" Background="{DynamicResource CardTile}" HorizontalAlignment="Left">
+                        <TextBlock Text="&#xE714;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="{DynamicResource Ink}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                       </Border>
-                      <TextBlock Text="Fast" Foreground="#7F62C9" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                      <TextBlock Text="Fast" Foreground="{DynamicResource AccPurple}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
                   </Grid>
                 </RadioButton>
-                <RadioButton x:Name="Fmt1" Style="{StaticResource FormatCard}" Background="#DCEFE0" Margin="6,0">
+                <RadioButton x:Name="Fmt1" Style="{StaticResource FormatCard}" Background="{DynamicResource CardGreen}" Margin="6,0">
                   <Grid>
                     <Grid.RowDefinitions>
                       <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="4K" FontSize="21" FontWeight="Bold" Foreground="#17181C"/>
-                    <TextBlock Grid.Row="1" Text="MP4 · re-encode" FontSize="12" Foreground="#5F6168" Margin="0,3,0,0"/>
+                    <TextBlock Text="4K" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource Ink}"/>
+                    <TextBlock Grid.Row="1" Text="MP4 · re-encode" FontSize="12" Foreground="{DynamicResource Sub}" Margin="0,3,0,0"/>
                     <Grid Grid.Row="3">
-                      <Border Width="42" Height="42" CornerRadius="12" Background="White" HorizontalAlignment="Left">
-                        <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="#17181C" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      <Border Width="42" Height="42" CornerRadius="12" Background="{DynamicResource CardTile}" HorizontalAlignment="Left">
+                        <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="{DynamicResource Ink}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                       </Border>
-                      <TextBlock Text="Best" Foreground="#2F8F52" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                      <TextBlock Text="Best" Foreground="{DynamicResource AccGreen}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
                   </Grid>
                 </RadioButton>
-                <RadioButton x:Name="Fmt2" Style="{StaticResource FormatCard}" Background="#F7EED3" Margin="6,0">
+                <RadioButton x:Name="Fmt2" Style="{StaticResource FormatCard}" Background="{DynamicResource CardCream}" Margin="6,0">
                   <Grid>
                     <Grid.RowDefinitions>
                       <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="WAV" FontSize="21" FontWeight="Bold" Foreground="#17181C"/>
-                    <TextBlock Grid.Row="1" Text="Audio only" FontSize="12" Foreground="#5F6168" Margin="0,3,0,0"/>
+                    <TextBlock Text="WAV" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource Ink}"/>
+                    <TextBlock Grid.Row="1" Text="Audio only" FontSize="12" Foreground="{DynamicResource Sub}" Margin="0,3,0,0"/>
                     <Grid Grid.Row="3">
-                      <Border Width="42" Height="42" CornerRadius="12" Background="White" HorizontalAlignment="Left">
-                        <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="#17181C" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      <Border Width="42" Height="42" CornerRadius="12" Background="{DynamicResource CardTile}" HorizontalAlignment="Left">
+                        <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="{DynamicResource Ink}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                       </Border>
-                      <TextBlock Text="Lossless" Foreground="#B58A12" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                      <TextBlock Text="Lossless" Foreground="{DynamicResource AccGold}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
                   </Grid>
                 </RadioButton>
-                <RadioButton x:Name="Fmt3" Style="{StaticResource FormatCard}" Background="#F8E1E7" Margin="6,0">
+                <RadioButton x:Name="Fmt3" Style="{StaticResource FormatCard}" Background="{DynamicResource CardPink}" Margin="6,0">
                   <Grid>
                     <Grid.RowDefinitions>
                       <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="MP3" FontSize="21" FontWeight="Bold" Foreground="#17181C"/>
-                    <TextBlock Grid.Row="1" Text="Audio · 320k" FontSize="12" Foreground="#5F6168" Margin="0,3,0,0"/>
+                    <TextBlock Text="MP3" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource Ink}"/>
+                    <TextBlock Grid.Row="1" Text="Audio · 320k" FontSize="12" Foreground="{DynamicResource Sub}" Margin="0,3,0,0"/>
                     <Grid Grid.Row="3">
-                      <Border Width="42" Height="42" CornerRadius="12" Background="White" HorizontalAlignment="Left">
-                        <TextBlock Text="&#xEC4F;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="#17181C" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      <Border Width="42" Height="42" CornerRadius="12" Background="{DynamicResource CardTile}" HorizontalAlignment="Left">
+                        <TextBlock Text="&#xEC4F;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="{DynamicResource Ink}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                       </Border>
-                      <TextBlock Text="Small" Foreground="#C24D6B" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                      <TextBlock Text="Small" Foreground="{DynamicResource AccPink}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
                   </Grid>
                 </RadioButton>
@@ -540,8 +581,8 @@
                 </Grid.RowDefinitions>
                 <Grid>
                   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Queue" FontSize="19" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
-                    <TextBlock x:Name="QueueSummary" Text="is empty" FontSize="19" FontWeight="Normal" Foreground="#17181C" Margin="7,0,0,0"/>
+                    <TextBlock Text="Queue" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource Ink}"/>
+                    <TextBlock x:Name="QueueSummary" Text="is empty" FontSize="19" FontWeight="Normal" Foreground="{DynamicResource Ink}" Margin="7,0,0,0"/>
                   </StackPanel>
                   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button x:Name="BtnPaste" Style="{StaticResource Pill}" Margin="0,0,10,0">
@@ -568,11 +609,11 @@
                     <ColumnDefinition Width="104"/>
                     <ColumnDefinition Width="36"/>
                   </Grid.ColumnDefinitions>
-                  <TextBlock Text="Name" FontSize="12" Foreground="#9A9DA5"/>
-                  <TextBlock Grid.Column="1" Text="Size" FontSize="12" Foreground="#9A9DA5"/>
-                  <TextBlock Grid.Column="2" Text="Progress" FontSize="12" Foreground="#9A9DA5"/>
-                  <TextBlock Grid.Column="3" Text="Speed" FontSize="12" Foreground="#9A9DA5"/>
-                  <TextBlock Grid.Column="4" Text="Status" FontSize="12" Foreground="#9A9DA5"/>
+                  <TextBlock Text="Name" FontSize="12" Foreground="{DynamicResource Faint}"/>
+                  <TextBlock Grid.Column="1" Text="Size" FontSize="12" Foreground="{DynamicResource Faint}"/>
+                  <TextBlock Grid.Column="2" Text="Progress" FontSize="12" Foreground="{DynamicResource Faint}"/>
+                  <TextBlock Grid.Column="3" Text="Speed" FontSize="12" Foreground="{DynamicResource Faint}"/>
+                  <TextBlock Grid.Column="4" Text="Status" FontSize="12" Foreground="{DynamicResource Faint}"/>
                 </Grid>
 
                 <Grid Grid.Row="2">
@@ -590,7 +631,7 @@
                                   <Thumb>
                                     <Thumb.Template>
                                       <ControlTemplate TargetType="Thumb">
-                                        <Border CornerRadius="3" Background="#D9DCE2"/>
+                                        <Border CornerRadius="3" Background="{DynamicResource Thumb}"/>
                                       </ControlTemplate>
                                     </Thumb.Template>
                                   </Thumb>
@@ -604,20 +645,20 @@
                     <ItemsControl x:Name="QueueList" ItemTemplate="{StaticResource RowTemplate}"/>
                   </ScrollViewer>
                   <StackPanel x:Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
-                    <Border Width="54" Height="54" CornerRadius="16" Background="#F3F5F8" HorizontalAlignment="Center">
-                      <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#A3A6AE"
+                    <Border Width="54" Height="54" CornerRadius="16" Background="{DynamicResource Soft}" HorizontalAlignment="Center">
+                      <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="{DynamicResource EmptyGlyph}"
                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <TextBlock Text="Nothing here yet" FontSize="15" FontWeight="SemiBold" Foreground="#4A4D55" HorizontalAlignment="Center" Margin="0,12,0,0"/>
-                    <TextBlock Text="Drop a YouTube link anywhere on this window" FontSize="12" Foreground="#9A9DA5" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                    <TextBlock Text="Nothing here yet" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource EmptyTitle}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                    <TextBlock Text="Drop a YouTube link anywhere on this window" FontSize="12" Foreground="{DynamicResource Faint}" HorizontalAlignment="Center" Margin="0,3,0,0"/>
                   </StackPanel>
                 </Grid>
               </Grid>
 
               <!-- Promo / folder card -->
               <Grid Grid.Column="2">
-                <Border Background="#ECEEF2" CornerRadius="24" Margin="16,0,16,-12" VerticalAlignment="Bottom" Height="70"/>
-                <Border x:Name="DarkCard" Background="#17181C" CornerRadius="26" Padding="28,28,26,26">
+                <Border Background="{DynamicResource PromoBack}" CornerRadius="24" Margin="16,0,16,-12" VerticalAlignment="Bottom" Height="70"/>
+                <Border x:Name="DarkCard" Background="{DynamicResource Promo}" BorderBrush="{DynamicResource PromoBorder}" BorderThickness="1" CornerRadius="26" Padding="27,27,25,25">
                   <Grid>
                     <Canvas HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="0" Height="0" IsHitTestVisible="False">
                       <Rectangle Canvas.Left="-120" Canvas.Top="-112" Width="170" Height="200" RadiusX="18" RadiusY="18" Stroke="#34363E" StrokeThickness="1.3">

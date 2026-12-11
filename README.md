@@ -2,7 +2,9 @@
 
 **Drop a YouTube link, get a file that goes straight into Premiere Pro.**
 
-![DropReel screenshot](docs/screenshot.png)
+| Light | Dark |
+|---|---|
+| ![DropReel light mode](docs/screenshot-light.png) | ![DropReel dark mode](docs/screenshot-dark.png) |
 
 DropReel is a small Windows app (about 100 KB) for video editors. Drag a link onto the window and it downloads the video as **H.264 + AAC MP4**, which Premiere Pro, After Effects, DaVinci Resolve and CapCut import without conversion.
 
@@ -32,6 +34,7 @@ Requires Windows 10 or 11 (64-bit). .NET Framework 4.8 is already part of Window
 
 - Click the folder icon on a finished row to show the file in Explorer. Click ↻ on a failed row to retry.
 - **Change folder** on the dark card sets where files are saved. The default is your Downloads folder.
+- **Dark mode:** click the moon/sun button in the header (or in the sidebar). DropReel remembers your choice, and on first launch it follows your Windows light/dark setting.
 
 ### When downloads break
 

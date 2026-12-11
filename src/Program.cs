@@ -27,8 +27,8 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("DropReel")]
 [assembly: AssemblyDescription("Drop a YouTube link, get a Premiere Pro-ready file")]
 [assembly: AssemblyProduct("DropReel")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace DropReel
 {
@@ -434,6 +434,7 @@ namespace DropReel
         readonly string settingsPath = System.IO.Path.Combine(Tools.Home, "settings.ini");
         readonly string logPath = System.IO.Path.Combine(Tools.Home, "last-download.log");
         string screenshotPath;
+        string forceTheme;
         string startupLinks = "";
 
         TextBlock statusTitle, statusSub, statusGlyph, folderText, formatChip, placeholder, queueSummary;
@@ -445,7 +446,87 @@ namespace DropReel
         ItemsControl list;
         Button winMax;
 
-        static readonly Brush DropIdle = Ui.B("#E4EEFB"), DropHot = Ui.B("#D2E3FA");
+        // ---------------- theme
+        // key -> { light, dark }. Light values mirror the defaults in MainWindow.xaml.
+        static readonly Dictionary<string, string[]> Palette = new Dictionary<string, string[]>
+        {
+            { "Frame",           new[] { "#17181C", "#0B0C0F" } },
+            { "Panel",           new[] { "#FFFFFF", "#18191E" } },
+            { "Ink",             new[] { "#17181C", "#F1F2F4" } },
+            { "Sub",             new[] { "#5F6168", "#A9ADB6" } },
+            { "Muted",           new[] { "#8B8E97", "#8C909A" } },
+            { "Faint",           new[] { "#9A9DA5", "#6E727C" } },
+            { "Soft",            new[] { "#F3F5F8", "#24262D" } },
+            { "SoftHover",       new[] { "#E6E9EE", "#2F3139" } },
+            { "Line",            new[] { "#F0F1F4", "#25272E" } },
+            { "Track",           new[] { "#EEF0F3", "#2B2D35" } },
+            { "PillBg",          new[] { "#FFFFFF", "#1D1E24" } },
+            { "PillBorder",      new[] { "#E3E6EB", "#33353D" } },
+            { "PillHover",       new[] { "#F5F7FA", "#26282F" } },
+            { "DropBg",          new[] { "#E4EEFB", "#1A2436" } },
+            { "DropHot",         new[] { "#D2E3FA", "#22314D" } },
+            { "DropSub",         new[] { "#5E6B7E", "#8FA3C0" } },
+            { "DropDash",        new[] { "#5B8EDB", "#6E9CE6" } },
+            { "InputBg",         new[] { "#FFFFFF", "#101116" } },
+            { "Placeholder",     new[] { "#A9ADB6", "#5D616B" } },
+            { "Accent",          new[] { "#17181C", "#F1F2F4" } },
+            { "AccentFg",        new[] { "#FFFFFF", "#17181C" } },
+            { "AccentHover",     new[] { "#2F3138", "#D8DADF" } },
+            { "RowIcon",         new[] { "#17181C", "#2A2C34" } },
+            { "CardPurple",      new[] { "#EAE3F7", "#2A2440" } },
+            { "CardGreen",       new[] { "#DCEFE0", "#1B3125" } },
+            { "CardCream",       new[] { "#F7EED3", "#352E1F" } },
+            { "CardPink",        new[] { "#F8E1E7", "#3A2230" } },
+            { "CardTile",        new[] { "#FFFFFF", "#18191E" } },
+            { "CardHoverBorder", new[] { "#3317181C", "#44F1F2F4" } },
+            { "AccPurple",       new[] { "#7F62C9", "#B49DF2" } },
+            { "AccGreen",        new[] { "#2F8F52", "#6FCC91" } },
+            { "AccGold",         new[] { "#B58A12", "#E2B94B" } },
+            { "AccPink",         new[] { "#C24D6B", "#F08BA6" } },
+            { "Promo",           new[] { "#17181C", "#0F1014" } },
+            { "PromoBack",       new[] { "#ECEEF2", "#23252C" } },
+            { "PromoBorder",     new[] { "#0017181C", "#2C2E36" } },
+            { "Thumb",           new[] { "#D9DCE2", "#3A3C45" } },
+            { "EmptyTitle",      new[] { "#4A4D55", "#C4C7CE" } },
+            { "EmptyGlyph",      new[] { "#A3A6AE", "#5F636D" } },
+            { "WinHover",        new[] { "#F1F2F5", "#272930" } },
+        };
+        bool dark;
+        string themePref = ""; // "", "light" or "dark" ("" = follow Windows)
+
+        static bool WindowsUsesDarkApps()
+        {
+            try
+            {
+                using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"))
+                {
+                    var v = k == null ? null : k.GetValue("AppsUseLightTheme");
+                    return v is int && (int)v == 0;
+                }
+            }
+            catch { return false; }
+        }
+
+        void ApplyTheme(bool useDark)
+        {
+            dark = useDark;
+            foreach (var kv in Palette)
+                Window.Resources[kv.Key] = Ui.B(kv.Value[dark ? 1 : 0]);
+            string glyph = dark ? "" : ""; // sun : moon
+            string tip = dark ? "Light mode" : "Dark mode";
+            foreach (var name in new[] { "BtnTheme", "NavTheme" })
+            {
+                var b = F<Button>(name);
+                if (b != null) { b.Content = glyph; b.ToolTip = tip; }
+            }
+        }
+
+        void ToggleTheme()
+        {
+            ApplyTheme(!dark);
+            themePref = dark ? "dark" : "light";
+            SaveSettings();
+        }
 
         T F<T>(string name) where T : class { return Window.FindName(name) as T; }
 
@@ -454,6 +535,8 @@ namespace DropReel
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--screenshot" && i + 1 < args.Length) screenshotPath = args[++i];
+                else if (args[i] == "--dark") forceTheme = "dark";
+                else if (args[i] == "--light") forceTheme = "light";
                 else startupLinks += " " + args[i];
             }
 
@@ -480,6 +563,8 @@ namespace DropReel
 
             LoadSettings();
             folderText.Text = outDir; folderText.ToolTip = outDir;
+            string t = forceTheme ?? themePref;
+            ApplyTheme(t == "dark" || (t != "light" && WindowsUsesDarkApps()));
 
             fmtButtons = new[] { F<RadioButton>("Fmt0"), F<RadioButton>("Fmt1"), F<RadioButton>("Fmt2"), F<RadioButton>("Fmt3") };
             for (int i = 0; i < fmtButtons.Length; i++)
@@ -510,6 +595,7 @@ namespace DropReel
                         if (k == "OutputDir" && v.Length > 0) outDir = v;
                         else if (k == "Format") { int f; if (int.TryParse(v, out f) && f >= 0 && f < formats.Length) fmtIndex = f; }
                         else if (k == "LastUpdate") DateTime.TryParse(v, CultureInfo.InvariantCulture, DateTimeStyles.None, out lastUpdate);
+                        else if (k == "Theme" && (v == "dark" || v == "light")) themePref = v;
                     }
             }
             catch { }
@@ -521,7 +607,7 @@ namespace DropReel
                 Directory.CreateDirectory(Tools.Home);
                 File.WriteAllLines(settingsPath, new[]
                 {
-                    "OutputDir=" + outDir, "Format=" + fmtIndex,
+                    "OutputDir=" + outDir, "Format=" + fmtIndex, "Theme=" + themePref,
                     "LastUpdate=" + lastUpdate.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
                 }, Encoding.UTF8);
             }
@@ -552,6 +638,8 @@ namespace DropReel
             F<Button>("NavLog").Click += (s, e) => { if (File.Exists(logPath)) Process.Start("notepad.exe", "\"" + logPath + "\""); };
             F<Button>("NavAbout").Click += (s, e) => { try { Process.Start(RepoUrl); } catch { } };
             F<Button>("NavHome").Click += (s, e) => urlBox.Focus();
+            F<Button>("BtnTheme").Click += (s, e) => ToggleTheme();
+            F<Button>("NavTheme").Click += (s, e) => ToggleTheme();
             F<Button>("NavExit").Click += (s, e) => Window.Close();
             F<Button>("WinClose").Click += (s, e) => Window.Close();
             F<Button>("WinMin").Click += (s, e) => Window.WindowState = WindowState.Minimized;
@@ -629,7 +717,7 @@ namespace DropReel
 
         void SetDropHot(bool hot)
         {
-            dropCard.Background = hot ? DropHot : DropIdle;
+            dropCard.SetResourceReference(Border.BackgroundProperty, hot ? "DropHot" : "DropBg");
             dropDash.Opacity = hot ? 1 : 0;
         }
 
